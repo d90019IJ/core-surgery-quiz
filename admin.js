@@ -119,11 +119,13 @@ $('open-now').addEventListener('click',()=>{
 });
 
 const reviewPanel=document.createElement('section');reviewPanel.className='grading-panel';reviewPanel.hidden=true;$('dashboard').append(reviewPanel);
-async function openReview(studentId){
+async function openReview(studentId,notice=''){
  const {record,questions}=await request('admin-review',{studentId},code);
  reviewPanel.replaceChildren();reviewPanel.hidden=false;
  const heading=document.createElement('h2');heading.textContent=record.name+' · '+record.student_id+' · 簡答複核';reviewPanel.append(heading);
  const guidance=document.createElement('p');guidance.textContent='逐項判讀，不以文字完全相同為限。IICP 四項須為不同措施，重複措施只計一次。全部評閱後才產生總分；每題等權重，IICP 四欄各占該題四分之一。';reviewPanel.append(guidance);
+ if(notice){const status=document.createElement('p');status.setAttribute('role','status');status.textContent=notice;reviewPanel.append(status);}
+ heading.tabIndex=-1;
  const form=document.createElement('form');const controls={};
  for(const q of questions){
   const title=document.createElement('h3');title.textContent=q.text;form.append(title);
@@ -138,6 +140,24 @@ async function openReview(studentId){
  }
  const noteLabel=document.createElement('label');noteLabel.className='short-answer-label';noteLabel.textContent='批改備註（選填）';const note=document.createElement('textarea');note.className='short-answer';note.maxLength=2000;note.value=record.review_note||'';noteLabel.append(note);form.append(noteLabel);
  const submit=document.createElement('button');submit.className='primary';submit.textContent='儲存並完成複核';const message=document.createElement('p');message.setAttribute('role','status');form.append(submit,message);
- form.onsubmit=event=>{event.preventDefault();const grades=Object.fromEntries(Object.entries(controls).map(([id,items])=>[id,items.map(x=>Number(x.value))]));run(async()=>{await request('admin-grade',{studentId,grades,note:note.value},code);await refresh();message.textContent='已儲存複核結果，成績表已更新。';});};
- reviewPanel.append(form);reviewPanel.scrollIntoView({block:'start'});
+ form.onsubmit=event=>{
+  event.preventDefault();if(busy||!form.reportValidity())return;
+  const grades=Object.fromEntries(Object.entries(controls).map(([id,items])=>[id,items.map(x=>Number(x.value))]));
+  run(async()=>{
+   let saved=false;message.textContent='正在儲存複核結果…';
+   try{
+    await request('admin-grade',{studentId,grades,note:note.value},code);saved=true;
+    await refresh();
+    const current=rows.findIndex(row=>row.student_id===studentId);
+    const ordered=[...rows.slice(current+1),...rows.slice(0,current+1)];
+    const next=ordered.find(row=>row.student_id!==studentId&&row.grading_status==='pending');
+    if(next){await openReview(next.student_id,record.name+' 的複核結果已儲存，已切換至下一位待複核同學。');}
+    else{message.textContent='已儲存複核結果，本場所有已交卷同學的簡答皆已完成複核。';}
+   }catch(error){
+    message.textContent=saved?'本位同學的複核結果已儲存，但未能載入下一位。請稍後重新整理名單。':'未能確認儲存成功，已保留目前評閱內容，請重試。';
+    throw error;
+   }
+  });
+ };
+ reviewPanel.append(form);heading.focus({preventScroll:true});reviewPanel.scrollIntoView({block:'start'});
 }
