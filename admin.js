@@ -1,4 +1,4 @@
-import { mountExamSelector } from './exam-selector.js?v=20261125';
+import { mountExamSelector } from './exam-selector.js?v=20261130';
 import { request, currentExam } from './api.js';
 currentExam();
 mountExamSelector();
