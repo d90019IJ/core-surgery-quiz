@@ -58,7 +58,7 @@ export function supabaseRepository(url, key) {
       await rpc('core_quiz_survey_submit', { p_exam_id: examId, p_student_id: studentId, p_answers: answers });
     },
     async list(examId, offset, limit) {
-      return query('core_quiz_submissions?select=name,student_id,submitted_at,score,answers,survey_complete,question_ids,grading_status,manual_grades,review_note,reviewed_at&exam_id=eq.' + eq(examId) + '&order=submitted_at.asc,student_id.asc&offset=' + offset + '&limit=' + limit);
+      return query('core_quiz_gradebook?select=name,student_id,submitted_at,score,answers,survey_complete,question_ids,grading_status,manual_grades,review_note,reviewed_at&exam_id=eq.' + eq(examId) + '&order=submitted_at.asc.nullslast,student_id.asc&offset=' + offset + '&limit=' + limit);
     },
     async surveyStats(examId) {
       return query('core_quiz_survey_counts?select=item_id,choice,response_count&exam_id=eq.' + eq(examId) + '&order=item_id.asc,choice.asc');

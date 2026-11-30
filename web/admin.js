@@ -5,11 +5,11 @@ mountExamSelector();
 const $ = id => document.getElementById(id);
 let code = '', rows = [], exam = null, stats = null, busy = false;
 if (window.QUIZ_CONFIG.preview) $('preview-notice').hidden = false;
-const time = value => new Date(value).toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', hour12: false });
+const time = value => value ? new Date(value).toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', hour12: false }) : '未交卷';
 const questionIds = row => row.question_ids || Object.keys(row.answers).sort();
 const choiceLetters = value => (Array.isArray(value)?value:[value]).map(n=>typeof n==='string'?n:String.fromCharCode(65+n)).join('+');
 const choices = row => questionIds(row).map(q=>q.toUpperCase()+':'+choiceLetters(row.answers[q])).join(' / ');
-const statusText = row => row.survey_complete ? '已完成課程' : '已交卷／問卷未完成';
+const statusText = row => row.grading_status==='absent' ? '缺考／45 分' : row.survey_complete ? '已完成課程' : '已交卷／問卷未完成';
 const stateText = {unscheduled:'尚未設定日期',before:'尚未到開放時間',open:'開放考試與問卷',paused:'已暫停收件',closed:'考試與問卷已截止'};
 function renderStats() {
   $('survey-statistics').replaceChildren();
@@ -44,11 +44,13 @@ async function refresh() {
   $('toggle-exam').textContent = exam.open ? '暫停收件' : '恢復定時收件';
   $('exam-date').value = exam.window.opensAt ? new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(exam.window.opensAt)) : '';
   $('exam-opens-time').value = exam.window.opensAt ? new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(exam.window.opensAt)) : '18:30';
+  const absent=rows.filter(row=>row.grading_status==='absent').length;
+  const submitted=rows.length-absent;
   const complete = rows.filter(row => row.survey_complete).length;
-  $('record-count').textContent = rows.length + ' 人已交卷 · ' + complete + ' 人完成課程 · ' + (rows.length-complete) + ' 人問卷未完成';
+  $('record-count').textContent = submitted + ' 人已交卷 · ' + complete + ' 人完成課程 · ' + (submitted-complete) + ' 人已交卷但問卷未完成 · ' + absent + ' 人缺考（45 分）';
   $('records').replaceChildren(...rows.map(row => {
     const tr = document.createElement('tr');
-    for (const value of [row.name,row.student_id,time(row.submitted_at),row.score??'待複核',choices(row),statusText(row)]) {
+    for (const value of [row.name,row.student_id,time(row.submitted_at),row.score??'待複核',row.grading_status==='absent'?'—':choices(row),statusText(row)]) {
       const td = document.createElement('td'); td.textContent = value; tr.append(td);
     }
     if(row.grading_status==='pending'||row.manual_grades){const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent=row.grading_status==='pending'?'批改簡答':'查看／修正批改';button.onclick=()=>run(()=>openReview(row.student_id));tr.lastElementChild.append(document.createElement('br'),button);}
@@ -91,8 +93,9 @@ function download(data,name) {
 }
 $('export').addEventListener('click',()=>run(async()=>{
   await refresh();
-  download([['測驗場次','姓名','學號','交卷時間（台北）','得分','題組（依顯示順序）','第1題','第2題','第3題','第4題','第5題','問卷完成','課程狀態'],
-    ...rows.map(row=>[exam.id,row.name,"'"+row.student_id,time(row.submitted_at),row.score??'待複核',questionIds(row).join(' / '),...questionIds(row).map(q=>choiceLetters(row.answers[q])),row.survey_complete?'是':'否',statusText(row)])],
+  const count=Math.max(5,...rows.map(row=>questionIds(row).length));
+  download([['測驗場次','姓名','學號','交卷時間（台北）','得分','題組（依顯示順序）',...Array.from({length:count},(_,i)=>'第'+(i+1)+'題'),'問卷完成','課程狀態'],
+    ...rows.map(row=>[exam.id,row.name,"'"+row.student_id,time(row.submitted_at),row.score??'待複核',questionIds(row).join(' / '),...Array.from({length:count},(_,i)=>{const q=questionIds(row)[i];return q?choiceLetters(row.answers[q]):'';}),row.survey_complete?'是':'否',statusText(row)])],
     '核心外科講堂-'+exam.id+'-成績與完成狀態.csv');
 }));
 $('export-survey').addEventListener('click',()=>run(async()=>{
