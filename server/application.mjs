@@ -103,6 +103,8 @@ export function createHandler(repository) {
         const code = request.headers.get('X-Teacher-Code') || '';
         if (code.length < 32 || code.length > 150 || !equalDigest(await sha256(code), settings.admin_hash)) throw new ApiError(401, '管理碼不正確。');
       } else if (!['info', 'start', 'submit', 'survey-submit'].includes(body.action)) throw new ApiError(400, '無效的操作。');
+      // Rotated student link for this session; keep the existing roster and submissions.
+      if (!admin && body.examId === 'orthopedics-2026-12-02' && (typeof body.entryToken !== 'string' || body.entryToken.length > 100 || !equalDigest(await sha256(body.entryToken), '983ff31e1439ea0da9b252871abf7bcd9bceedfc562740228690f1ab9e8eaf7d'))) throw new ApiError(403, '此考試連結已停用，請使用助教最新提供的連結。');
       const exam = await repository.exam(body.examId);
       if (!exam) throw new ApiError(404, '找不到此場測驗，請確認講師提供的網址。');
       const window = examWindow(exam);

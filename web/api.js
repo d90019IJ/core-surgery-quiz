@@ -7,7 +7,7 @@ export async function request(action, data = {}, adminCode = '') {
   try {
     response = await fetch(config.apiUrl, {
       method: 'POST', headers, cache: 'no-store',
-      body: JSON.stringify({ action, examId: config.examId, ...data }),
+      body: JSON.stringify({ action, examId: config.examId, ...data, entryToken: new URLSearchParams(location.search).get('entry') || '' }),
       signal: AbortSignal.timeout(25000)
     });
   } catch {
