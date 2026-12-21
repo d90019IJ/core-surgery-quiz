@@ -1,6 +1,6 @@
-import {exams} from './exams.js?v=20261130';
+import {exams} from './exams.js?v=20261221';
 const cohort=Number(new URLSearchParams(location.search).get('cohort'));
-const group={1:'B',2:'A',3:'C'}[cohort];
+const group={1:'B',2:'C',3:'A'}[cohort];
 const status=document.getElementById('status'),note=document.getElementById('note'),button=document.getElementById('refresh');
 const taipeiDate=value=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(value));
 async function refresh(){

@@ -1,5 +1,5 @@
 import {addShortAnswer} from './short-answer.js';
-import { mountExamSelector } from './exam-selector.js?v=20261130';
+import { mountExamSelector } from './exam-selector.js?v=20261221';
 import {addQuestionImage} from './question-media.js?v=1';
 import { request, currentExam } from './api.js?v=20261202-entry';
 currentExam();
