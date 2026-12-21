@@ -36,7 +36,7 @@ export function supabaseRepository(url, key) {
     async assignedQuestions(id,identity) { return rpc('core_quiz_assign',{p_exam_id:id,p_student_id:identity.studentId,p_name:identity.name}); },
     async exam(id) { return rpc('core_quiz_context', { p_exam_id: id }); },
     async addRoster(examId, identity) {
-      await query('core_quiz_roster', {method:'POST', headers:{Prefer:'return=minimal'}, body:JSON.stringify({exam_id:examId,student_id:identity.studentId,name:identity.name,group_name:examId.endsWith('-cohort2')?'A':examId.endsWith('-cohort3')?'C':'B'})});
+      await query('core_quiz_roster', {method:'POST', headers:{Prefer:'return=minimal'}, body:JSON.stringify({exam_id:examId,student_id:identity.studentId,name:identity.name,group_name:examId.endsWith('-cohort2')?'C':examId.endsWith('-cohort3')?'A':'B'})});
     },
     async authorize(examId, identity) { return rpc('core_quiz_authorize', {p_exam_id:examId,p_student_id:identity.studentId,p_name:identity.name}); },
     async roster(examId) { return query('core_quiz_roster?select=student_id,name,group_name&exam_id=eq.' + eq(examId) + '&order=student_id.asc&limit=1000'); },

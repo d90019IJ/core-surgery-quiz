@@ -70,7 +70,7 @@ export const exams = [
     "title": "臨床各式輸液應用",
     "date": "2026-12-23",
     "cohort": 2,
-    "group": "A",
+    "group": "C",
     "ready": true
   },
   {
@@ -78,7 +78,7 @@ export const exams = [
     "title": "急、慢性傷口之處理及照護",
     "date": "2026-12-30",
     "cohort": 2,
-    "group": "A",
+    "group": "C",
     "ready": true
   },
   {
@@ -86,7 +86,7 @@ export const exams = [
     "title": "外科影像教學：以泌尿學為例",
     "date": "2027-01-06",
     "cohort": 2,
-    "group": "A",
+    "group": "C",
     "ready": true
   },
   {
@@ -94,7 +94,7 @@ export const exams = [
     "title": "腹部急症之鑑別診斷",
     "date": "2027-01-13",
     "cohort": 2,
-    "group": "A",
+    "group": "C",
     "ready": true
   },
   {
@@ -102,7 +102,7 @@ export const exams = [
     "title": "麻醉概論",
     "date": "2027-01-20",
     "cohort": 2,
-    "group": "A",
+    "group": "C",
     "ready": true
   },
   {
@@ -110,7 +110,7 @@ export const exams = [
     "title": "器官捐贈與移植",
     "date": "2027-01-27",
     "cohort": 2,
-    "group": "A",
+    "group": "C",
     "ready": true
   },
   {
@@ -118,7 +118,7 @@ export const exams = [
     "title": "外科重症",
     "date": "2027-02-17",
     "cohort": 2,
-    "group": "A",
+    "group": "C",
     "ready": true
   },
   {
@@ -126,7 +126,7 @@ export const exams = [
     "title": "胸腔外科常見疾病：肺結節評估與手術治療",
     "date": "2027-02-24",
     "cohort": 2,
-    "group": "A",
+    "group": "C",
     "ready": true
   },
   {
@@ -134,7 +134,7 @@ export const exams = [
     "title": "神經系統外傷之診斷與處置",
     "date": "2027-03-03",
     "cohort": 2,
-    "group": "A",
+    "group": "C",
     "ready": false
   },
   {
@@ -142,7 +142,7 @@ export const exams = [
     "title": "肌肉骨骼外傷",
     "date": "2027-03-10",
     "cohort": 2,
-    "group": "A",
+    "group": "C",
     "ready": false
   },
   {
@@ -150,7 +150,7 @@ export const exams = [
     "title": "臨床各式輸液應用",
     "date": "2027-03-17",
     "cohort": 3,
-    "group": "C",
+    "group": "A",
     "ready": true
   },
   {
@@ -158,7 +158,7 @@ export const exams = [
     "title": "急、慢性傷口之處理及照護",
     "date": "2027-03-24",
     "cohort": 3,
-    "group": "C",
+    "group": "A",
     "ready": true
   },
   {
@@ -166,7 +166,7 @@ export const exams = [
     "title": "外科影像教學：以泌尿學為例",
     "date": "2027-03-31",
     "cohort": 3,
-    "group": "C",
+    "group": "A",
     "ready": true
   },
   {
@@ -174,7 +174,7 @@ export const exams = [
     "title": "器官捐贈與移植",
     "date": "2027-04-07",
     "cohort": 3,
-    "group": "C",
+    "group": "A",
     "ready": true
   },
   {
@@ -182,7 +182,7 @@ export const exams = [
     "title": "麻醉概論",
     "date": "2027-04-14",
     "cohort": 3,
-    "group": "C",
+    "group": "A",
     "ready": true
   },
   {
@@ -190,7 +190,7 @@ export const exams = [
     "title": "腹部急症之鑑別診斷",
     "date": "2027-04-21",
     "cohort": 3,
-    "group": "C",
+    "group": "A",
     "ready": true
   },
   {
@@ -198,7 +198,7 @@ export const exams = [
     "title": "外科重症",
     "date": "2027-04-28",
     "cohort": 3,
-    "group": "C",
+    "group": "A",
     "ready": true
   },
   {
@@ -206,7 +206,7 @@ export const exams = [
     "title": "胸腔外科常見疾病：肺結節評估與手術治療",
     "date": "2027-05-05",
     "cohort": 3,
-    "group": "C",
+    "group": "A",
     "ready": true
   },
   {
@@ -214,7 +214,7 @@ export const exams = [
     "title": "神經系統外傷之診斷與處置",
     "date": "2027-05-12",
     "cohort": 3,
-    "group": "C",
+    "group": "A",
     "ready": false
   },
   {
@@ -222,7 +222,7 @@ export const exams = [
     "title": "肌肉骨骼外傷",
     "date": "2027-05-19",
     "cohort": 3,
-    "group": "C",
+    "group": "A",
     "ready": false
   }
 ];

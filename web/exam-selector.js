@@ -1,4 +1,4 @@
-import { exams } from './exams.js?v=20261130';
+import { exams } from './exams.js?v=20261221';
 export function mountExamSelector() {
   const current = exams.find(e => e.id === window.QUIZ_CONFIG.examId);
   document.querySelectorAll('[data-exam-group]').forEach(el => { el.textContent = '陽明交大醫學系117級' + (current?.group || 'B') + '組'; });
@@ -12,7 +12,7 @@ export function mountExamSelector() {
   }
   const label = document.createElement('label'); label.htmlFor = 'exam-selector'; label.textContent = '選擇梯次與考試場次';
   const select = document.createElement('select'); select.id = 'exam-selector'; select.style.cssText = 'width:100%;padding:12px;font:inherit';
-  for (const [cohort,group] of [[1,'B'],[2,'A'],[3,'C']]) {
+  for (const [cohort,group] of [[1,'B'],[2,'C'],[3,'A']]) {
     const optgroup = document.createElement('optgroup'); optgroup.label = `第 ${cohort} 梯次 · ${group} 組`;
     for (const e of exams.filter(e=>e.cohort===cohort)) {
       const option = document.createElement('option'); option.value=e.id; option.textContent=`${e.date} ${e.title}${e.ready?'':'（待補考題）'}`; option.selected=e.id===window.QUIZ_CONFIG.examId; optgroup.append(option);
