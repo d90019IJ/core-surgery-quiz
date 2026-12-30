@@ -9,7 +9,7 @@ let identity, questions = [], survey = [], busy = false, finished = false, stage
 if (window.QUIZ_CONFIG.preview) $('preview-notice').hidden = false;
 const timePanel = document.createElement('div');
 timePanel.className = 'time-panel';
-timePanel.innerHTML = '<strong id="window-label">正在確認考試時間…</strong><p id="window-date"></p><p id="countdown" aria-live="off"></p><p id="ended-contact" hidden>若有問題請聯繫助教：<a href="mailto:d90019@nycu.edu.tw">d90019@nycu.edu.tw</a></p><small id="deadline-note">考試及必填問卷皆須於當天 19:30 前完成送出（台灣時間）。</small>';
+timePanel.innerHTML = '<strong id="window-label">正在確認考試狀態…</strong><p id="ended-contact" hidden>若有問題請聯繫助教：<a href="mailto:d90019@nycu.edu.tw">d90019@nycu.edu.tw</a></p>';
 $('work-panel').prepend(timePanel);
 const surveyView = document.createElement('section');
 surveyView.id = 'survey-view'; surveyView.hidden = true;
@@ -35,19 +35,11 @@ function setWindow(value) {
 function tick() {
   if (finished) return;
   const w = activeWindow(), open = w.state === 'open';
-  const labels = { unknown: '正在確認考試時間…', unscheduled: '尚未設定考試日期', before: '尚未開放', open: '開放作答與問卷填寫中', paused: '考試已結束', closed: '考試已結束' };
+  const labels = { unknown: '正在確認考試狀態…', unscheduled: '尚未開放', before: '尚未開放', open: '開放作答與問卷填寫中', paused: '考試已結束', closed: '考試已結束' };
   const futurePaused = w.state === 'paused' && w.opensAt && w.now < Date.parse(w.opensAt);
   $('window-label').textContent = futurePaused ? '本場尚未啟用' : labels[w.state];
   const ended = ['paused', 'closed'].includes(w.state) && !futurePaused;
   $('ended-contact').hidden = !ended;
-  $('deadline-note').hidden = ended;
-  $('window-date').hidden = ended;
-  $('window-date').textContent = w.opensAt ? new Date(w.opensAt).toLocaleDateString('zh-TW', { timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit' }) + ' · ' + new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(w.opensAt)) + '–' + new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(w.closesAt)) + '（台灣時間）' : '';
-  if(w.closesAt)$('deadline-note').textContent='考試及必填問卷皆須於當天 '+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(w.closesAt))+' 前完成送出（台灣時間）。';
-  if (open) {
-    const seconds = Math.max(0, Math.floor((Date.parse(w.closesAt) - w.now) / 1000));
-    $('countdown').textContent = '剩餘 ' + Math.floor(seconds / 60) + ' 分 ' + String(seconds % 60).padStart(2, '0') + ' 秒（含問卷）';
-  } else $('countdown').textContent = '';
   $('start-button').disabled = busy || !['open', 'closed', 'paused'].includes(w.state);
   $('start-button').textContent = w.state === 'open' ? '開始作答／繼續問卷' : ['closed','paused'].includes(w.state) ? '查看完成狀態' : '尚未開放';
   $('submit-button').disabled = busy || !open;
